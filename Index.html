@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        max-width: 500px;
+        margin: 50px auto;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        margin-top: 10px;
+        background-color: #f4f4f4;
+    }
+
+    .remove-btn {
+        background-color: red;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+</style>
+<body>
+    <!-- e-commerce shopping cart -->
+     <!-- create complete shopping cart with image -->
+    <h2>Shopping Cart</h2>
+    <ul id="cart">
+        <li>
+            <img src="download.jpg" width="100">
+            Item 1 - $10 <button class="remove-btn">Remove</button>
+        </li>
+        <li>
+            <img src="download (1).jpg" width="100">
+            Item 2 - $20 <button class="remove-btn">Remove</button>
+        </li>
+        <li>
+            <img src="images.jpg" width="100">
+            Item 3 - $30 <button class="remove-btn">Remove</button>
+        </li>
+    </ul>
+    <p>Total: $60</p>
+    <script>
+
+        // e-commerce shopping cart example
+        // use querySelectorAll to get references to all remove buttons
+        const removeButtons = document.querySelectorAll('.remove-btn');
+        const cart = document.querySelector('#cart');
+        const totalDisplay = document.querySelector('p');
+
+        // Add event listeners to each remove button
+        removeButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const item = this.parentElement; // Get the parent <li> element
+                const priceText = item.textContent.match(/\$(\d+)/); // Extract price using regex
+                // regex explanation: \$(\d+) matches a dollar sign followed by one or more digits, and captures the digits in a group. The match method returns an array where the first element is the entire matched string (e.g., "$10") and the second element is the captured group (e.g., "10").
+                if (priceText) {
+                    const price = parseInt(priceText[1]); // Convert price to integer
+                    item.remove(); // Remove the item from the cart
+
+                    // Update total
+                    const currentTotal = parseInt(totalDisplay.textContent.match(/\$(\d+)/)[1]);
+                    const newTotal = currentTotal - price;
+                    totalDisplay.textContent = `Total: $${newTotal}`;
+                }
+                // adding button asking for confirmation before removing item from cart
+                if (confirm('Are you sure you want to remove this item from the cart?')) {
+                    item.remove(); // Remove the item from the cart
+
+                    // Update total
+                    const currentTotal = parseInt(totalDisplay.textContent.match(/\$(\d+)/)[1]);
+                    const newTotal = currentTotal - price;
+                    totalDisplay.textContent = `Total: $${newTotal}`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
